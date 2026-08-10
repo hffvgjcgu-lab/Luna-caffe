@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Luna Café | الرحمانية</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fffaf5;
+      color: #3b2418;
+      transition: 0.3s;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(59,36,24,0.96);
+      color: white;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #e3a86b;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #e3a86b;
+    }
+
+    .dark-btn {
+      border: none;
+      background: #e3a86b;
+      color: white;
+      padding: 9px 13px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .hero {
+      min-height: 650px;
+      background:
+        linear-gradient(
+          rgba(35,20,12,0.65),
+          rgba(35,20,12,0.65)
+        ),
+        url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085")
+        center/cover;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 30px;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      animation: fadeIn 1.5s;
+    }
+
+    .hero h1 {
+      font-size: 65px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #e3a86b;
+    }
+
+    .hero p {
+      font-size: 22px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #c9834f;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      background: #a96135;
+    }
+
+    section {
+      padding: 90px 20px;
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .title h2 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .title p {
+      color: #876c5d;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .about-text h2 {
+      font-size: 38px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      line-height: 2;
+      color: #6f5749;
+    }
+
+    .categories {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .categories button {
+      border: none;
+      background: #ead5c2;
+      color: #3b2418;
+      padding: 10px 20px;
+      border-radius: 25px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    .categories button:hover {
+      background: #c9834f;
+      color: white;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      color: #806b5e;
+      line-height: 1.7;
+    }
+
+    .price {
+      color: #b86d3c;
+      font-weight: bold;
+      font-size: 20px;
+      margin: 15px 0;
+    }
+
+    .offer {
+      background:
+        linear-gradient(
+          rgba(59,36,24,0.8),
+          rgba(59,36,24,0.8)
+        ),
+        url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f")
+        center/cover;
+
+      color: white;
+      text-align: center;
+      border-radius: 30px;
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 80px 20px;
+    }
+
+    .offer h2 {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .offer p {
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 18px;
+      transition: 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.04);
+    }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 25px;
+    }
+
+    .review {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+    }
+
+    .stars {
+      color: #e0a54f;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .review p {
+      line-height: 1.8;
+      color: #6e5b4f;
+    }
+
+    .review h4 {
+      margin-top: 20px;
+    }
+
+    .contact {
+      background: #3b2418;
+      color: white;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .contact-item {
+      padding: 30px;
+      background: #4b2d1e;
+      border-radius: 20px;
+    }
+
+    .contact-item h3 {
+      margin-bottom: 10px;
+      color: #e3a86b;
+    }
+
+    footer {
+      background: #24150e;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    body.dark {
+      background: #17110d;
+      color: #fff;
+    }
+
+    body.dark .card,
+    body.dark .review {
+      background: #241a15;
+      color: white;
+    }
+
+    body.dark .card-content p,
+    body.dark .review p,
+    body.dark .title p {
+      color: #cdbfb5;
+    }
+
+    @media(max-width:800px) {
+
+      nav {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .reviews {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .title h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="navbar">
+
+      <div class="logo">
+        🌙 Luna <span>Café</span>
+      </div>
+
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">عنّا</a>
+        <a href="#menu">المنيو</a>
+        <a href="#gallery">صورنا</a>
+        <a href="#reviews">آراء العملاء</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+
+      <button class="dark-btn" onclick="darkMode()">
+        🌙
+      </button>
+
+    </div>
+  </header>
+
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>
+        Welcome to
+        <span>Luna Café</span>
+      </h1>
+
+      <p>
+        قهوتك المفضلة، حلوياتك المفضلة،
+        ومكان هادي تقضي فيه أحلى وقت مع أصحابك 🤎
+      </p>
+
+      <a href="#menu" class="btn">
+        اكتشف المنيو ☕
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <section id="about">
+
+    <div class="container about">
+
+      <img
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0"
+        alt="Luna Cafe"
+      >
+
+      <div class="about-text">
+
+        <h2>قصتنا 🤎</h2>
+
+        <p>
+          في Luna Café بنؤمن إن القهوة مش مجرد مشروب،
+          دي لحظة راحة وسط اليوم.
+        </p>
+
+        <br>
+
+        <p>
+          بدأنا بحلم صغير، إننا نعمل مكان يجمع القهوة
+          اللذيذة، الحلويات الطازة، والجو الهادي.
+        </p>
+
+        <br>
+
+        <a href="#contact" class="btn">
+          زورينا اليوم
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section id="menu">
+
+    <div class="container">
+
+      <div class="title">
+
+        <h2>المنيو ☕</h2>
+
+        <p>
+          اختار مشروبك المفضل
+        </p>
+
+      </div>
+
+      <div class="categories">
+
+        <button>الكل</button>
+        <button>Hot Coffee</button>
+        <button>Cold Coffee</button>
+        <button>Desserts</button>
+
+      </div>
+
+
+      <div class="menu">
+
+        <div class="card">
+
+          <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336">
+
+          <div class="card-content">
+
+            <h3>كابتشينو ☕</h3>
+
+            <p>
+              قهوة إسبريسو مع الحليب والرغوة.
+            </p>
+
+            <div class="price">
+              60 جنيه
+            </div>
+
+            <button class="btn" onclick="order('كابتشينو')">
+              اطلب الآن
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c">
+
+          <div class="card-content">
+
+            <h3>آيس لاتيه 🧊</h3>
+
+            <p>
+              إسبريسو، حليب وثلج.
+            </p>
+
+            <div class="price">
+              70 جنيه
+            </div>
+
+            <button class="btn" onclick="order('آيس لاتيه')">
+              اطلب الآن
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587">
+
+          <div class="card-content">
+
+            <h3>تشيز كيك 🍰</h3>
+
+            <p>
+              تشيز كيك كريمي بصوص الفراولة.
+            </p>
+
+            <div class="price">
+              85 جنيه
+            </div>
+
+            <button class="btn" onclick="order('تشيز كيك')">
+              اطلب الآن
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c">
+
+          <div class="card-content">
+
+            <h3>مولتن كيك 🍫</h3>
+
+            <p>
+              كيك شوكولاتة بصوص شوكولاتة ساخن.
+            </p>
+
+            <div class="price">
+              90 جنيه
+            </div>
+
+            <button class="btn" onclick="order('مولتن كيك')">
+              اطلب الآن
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772">
+
+          <div class="card-content">
+
+            <h3>لاتيه ☕</h3>
+
+            <p>
+              إسبريسو مع حليب كريمي.
+            </p>
+
+            <div class="price">
+              65 جنيه
+            </div>
+
+            <button class="btn" onclick="order('لاتيه')">
+              اطلب الآن
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307">
+
+          <div class="card-content">
+
+            <h3>دونات 🍩</h3>
+
+            <p>
+              دونات طازة بصوص الشوكولاتة.
+            </p>
+
+            <div class="price">
+              45 جنيه
+            </div>
+
+            <button class="btn" onclick="order('دونات')">
+              اطلب الآن
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section>
+
+    <div class="offer">
+
+      <h2>🎁 عرض اليوم</h2>
+
+      <p>
+        كابتشينو + قطعة تشيز كيك
+      </p>
+
+      <h2>
+        120 جنيه فقط 🔥
+      </h2>
+
+      <br>
+
+      <button
+        class="btn"
+        onclick="order('عرض الكابتشينو والتشيز كيك')"
+      >
+        احجز العرض
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <section id="gallery">
+
+    <div class="container">
+
+      <div class="title">
+
+        <h2>أجواء Luna Café 📸</h2>
+
+        <p>
+          شوفوا مكاننا
+        </p>
+
+      </div>
+
+
+      <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb">
+
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+
+        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096">
+
+        <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13">
+
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f">
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section id="reviews">
+
+    <div class="container">
+
+      <div class="title">
+
+        <h2>آراء عملائنا ⭐</h2>
+
+        <p>
+          الناس بتقول إيه عن Luna Café؟
+        </p>
+
+      </div>
+
+
+      <div class="reviews">
+
+        <div class="review">
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            المكان جميل جدًا والقهوة حلوة أوي،
+            أكيد هرجع تاني!
+          </p>
+
+          <h4>
+            — سارة
+          </h4>
+
+        </div>
+
+
+        <div class="review">
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            أحلى حاجة عندهم الآيس لاتيه
+            والتشيز كيك تحفة.
+          </p>
+
+          <h4>
+            — يوسف
+          </h4>
+
+        </div>
+
+
+        <div class="review">
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            المكان هادي جدًا ومناسب للمذاكرة
+            والقعدة مع الصحاب.
+          </p>
+
+          <h4>
+            — مريم
+          </h4>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="contact" id="contact">
+
+    <div class="container">
+
+      <div class="title">
+
+        <h2>
+          مستنيينكم 🤎
+        </h2>
+
+        <p style="color:white;">
+          تعالى جرب Luna Café بنفسك
+        </p>
+
+      </div>
+
+
+      <div class="contact-box">
+
+        <div class="contact-item">
+
+          <h3>📍 العنوان</h3>
+
+          <p>
+            الرحمانية - محافظة البحيرة - مصر
+          </p>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <h3>🕐 مواعيدنا</h3>
+
+          <p>
+            كل يوم
+          </p>
+
+          <p>
+            10 صباحًا - 12 منتصف الليل
+          </p>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <h3>📞 تواصل</h3>
+
+          <p>
+            01226569241
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <br><br>
+
+      <div style="text-align:center;">
+
+        <a
+          href="https://wa.me/201226569241"
+          class="btn"
+        >
+          💬 تواصل معنا على واتساب
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+
+    <p>
+      © 2026 Luna Café
+    </p>
+
+    <p>
+      Made with ❤️
+    </p>
+
+  </footer>
+
+
+  <script>
+
+    function order(item) {
+
+      let message =
+        "مرحباً، أريد طلب: " + item;
+
+      let whatsapp =
+        "https://wa.me/201226569241?text="
+        + encodeURIComponent(message);
+
+      window.open(whatsapp, "_blank");
+
+    }
+
+
+    function darkMode() {
+
+      document.body.classList.toggle("dark");
+
+    }
+
+  </script>
+
+</body>
+</html>
+
